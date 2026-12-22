@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>JavaScript Even or Odd</title>
+</head>
+<body>
+    <button id="check-button" type="button">Check a number</button>
+    <p id="result" role="status"></p>
+
+    <script>
+        const result = document.getElementById("result");
+
+        document.getElementById("check-button").addEventListener("click", () => {
+            result.textContent = "";
+            const input = prompt("Enter a number to check even or odd");
+            if (input === null) {
+                return;
+            }
+
+            const number = Number(input);
+            if (input.trim() === "" || !Number.isSafeInteger(number)) {
+                result.textContent = "Enter a whole number.";
+                return;
+            }
+
+            if (number % 2 === 0) {
+                result.textContent = "Number is even: " + number;
+            } else {
+                result.textContent = "Number is odd: " + number;
+            }
+        });
+    </script>
+</body>
+</html>

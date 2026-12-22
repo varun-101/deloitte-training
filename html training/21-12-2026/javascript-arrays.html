@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>JavaScript Arrays</title>
+</head>
+<body>
+    <pre id="results"></pre>
+
+    <script>
+        const fruits = ["Apple", "Cherry", "Orange", "Mango", "Strawberry"];
+        const lines = [
+            fruits[0],
+            fruits[1],
+            fruits[2],
+            fruits[3],
+            fruits[4],
+            "Size of an array is: " + fruits.length
+        ];
+
+        // Add items to the end of the array.
+        fruits.push("Grapes");
+        fruits.push("Pineapple");
+        lines.push(fruits[5], fruits[6], "Size of an array is: " + fruits.length);
+
+        // Remove the last item.
+        fruits.pop();
+        lines.push("Size of an array is: " + fruits.length);
+
+        // Add an item at the beginning, then remove it.
+        fruits.unshift("Banana");
+        lines.push(fruits[0]);
+        fruits.shift();
+        lines.push(fruits[0]);
+
+        fruits.sort();
+        lines.push(...fruits);
+        lines.push(fruits.at(3), fruits.at(2));
+
+        document.getElementById("results").textContent = lines.join("\n");
+    </script>
+</body>
+</html>

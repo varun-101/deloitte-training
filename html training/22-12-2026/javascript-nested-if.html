@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>JavaScript Nested If Example</title>
+</head>
+<body>
+    <h1>Choose a ticket type</h1>
+
+    <form id="ticket-form">
+        <p>
+            <label for="age">Age</label>
+            <input id="age" type="number" min="0" step="1" required>
+        </p>
+        <p>
+            <label><input id="student" type="checkbox"> Student</label>
+        </p>
+        <button type="submit">Check ticket type</button>
+    </form>
+
+    <p id="result" role="status"></p>
+
+    <script>
+        const form = document.getElementById("ticket-form");
+        const ageInput = document.getElementById("age");
+        const studentInput = document.getElementById("student");
+        const result = document.getElementById("result");
+
+        form.addEventListener("submit", (event) => {
+            event.preventDefault();
+
+            const age = ageInput.valueAsNumber;
+            const isStudent = studentInput.checked;
+            let ticketType;
+
+            if (age >= 18) {
+                // The student check runs only when the age check passes.
+                if (isStudent) {
+                    ticketType = "Student ticket";
+                } else {
+                    ticketType = "Adult ticket";
+                }
+            } else {
+                ticketType = "Child ticket";
+            }
+
+            result.textContent = ticketType;
+        });
+    </script>
+</body>
+</html>

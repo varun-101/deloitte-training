@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>JavaScript While Loop with Prompts</title>
+</head>
+<body>
+    <button id="start-button" type="button">Start prompts</button>
+    <pre id="results"></pre>
+
+    <script>
+        const startButton = document.getElementById("start-button");
+        const results = document.getElementById("results");
+
+        startButton.addEventListener("click", () => {
+            const entries = [];
+            let i = 0;
+
+            while (i < 10) {
+                const entry = prompt("Enter the number");
+                if (entry === null) {
+                    break;
+                }
+
+                entries.push(entry);
+                i++;
+            }
+
+            results.textContent = entries.join("\n");
+        });
+    </script>
+</body>
+</html>

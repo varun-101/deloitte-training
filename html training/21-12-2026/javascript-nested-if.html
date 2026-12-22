@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>JavaScript Nested If Example</title>
+</head>
+<body>
+    <button id="check-button" type="button">Check eligibility</button>
+    <p id="result" role="status"></p>
+
+    <script>
+        const result = document.getElementById("result");
+
+        document.getElementById("check-button").addEventListener("click", () => {
+            result.textContent = "";
+            const ageInput = prompt("Enter the age");
+            if (ageInput === null) {
+                return;
+            }
+
+            const age = Number(ageInput);
+            if (ageInput.trim() === "" || !Number.isSafeInteger(age) || age < 0) {
+                result.textContent = "Enter a nonnegative whole number for age.";
+                return;
+            }
+
+            const scoreInput = prompt("Enter the score");
+            if (scoreInput === null) {
+                return;
+            }
+
+            const score = Number(scoreInput);
+            if (scoreInput.trim() === "" || !Number.isFinite(score) || score < 0) {
+                result.textContent = "Enter a nonnegative score.";
+                return;
+            }
+
+            const qualificationInput = prompt("Enter the qualification");
+            if (qualificationInput === null) {
+                return;
+            }
+
+            const qualification = qualificationInput.trim();
+
+            if (age >= 18) {
+                if (score > 75) {
+                    if (qualification === "MCA" || qualification === "B.Tech") {
+                        result.textContent = "Congratulations! Candidate is selected.";
+                    } else {
+                        result.textContent = "Candidate is rejected because of the qualification.";
+                    }
+                } else {
+                    result.textContent = "Candidate is rejected because the score is too low.";
+                }
+            } else {
+                result.textContent = "Candidate is rejected because the age is below 18.";
+            }
+        });
+    </script>
+</body>
+</html>

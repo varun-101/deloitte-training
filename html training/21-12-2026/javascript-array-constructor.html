@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>JavaScript Array Constructor</title>
+</head>
+<body>
+    <p>Open the browser console to see the arrays and their lengths.</p>
+
+    <script>
+        const students = ["Akshay", "Ashlesh", "Teja"];
+        const employees = new Array("Akshay", "Ashlesh", "Teja");
+        console.log(students);
+        console.log(employees);
+
+        // A single number passed to Array sets the length and leaves the slots empty.
+        const score = new Array(75);
+        console.log(score);
+        console.log(score.length);
+
+        const marks = [75];
+        console.log(marks);
+        console.log(marks.length);
+    </script>
+</body>
+</html>

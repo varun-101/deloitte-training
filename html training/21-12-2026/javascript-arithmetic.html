@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>JavaScript Arithmetic and Types</title>
+</head>
+<body>
+    <pre id="results"></pre>
+
+    <script>
+        const num1 = 77;
+        const num2 = 11;
+        const studentName = "Akshay";
+        const res = null;
+
+        const sum = num1 + num2;
+        const diff = num1 - num2;
+        const mult = num1 * num2;
+        const div = num1 / num2;
+        const rem = num1 % num2;
+
+        const lines = [
+            "Student Name: " + studentName,
+            "Sum is: " + sum,
+            "Difference is: " + diff,
+            "Multiplication is: " + mult,
+            "Division is: " + div,
+            "Remainder is: " + rem,
+            "Type of sum: " + typeof sum,
+            "Type of difference: " + typeof diff,
+            "Type of mult: " + typeof mult,
+            "Type of div: " + typeof div,
+            "Type of rem: " + typeof rem,
+            "Type of name: " + typeof studentName,
+            "Type of res: " + typeof res
+        ];
+
+        document.getElementById("results").textContent = lines.join("\n");
+    </script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CSS Grid Form</title>
+    <style>
+        .container {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 150px));
+            row-gap: 5px;
+            column-gap: 10px;
+            max-width: 400px;
+            background-color: rgb(164, 208, 254);
+            padding: 10px;
+            justify-content: center;
+        }
+
+        .container input {
+            min-width: 0;
+        }
+
+        .container button {
+            grid-column: 1 / -1;
+            justify-self: center;
+            text-align: center;
+            margin-top: 10px;
+            padding: 10px 20px;
+            background-color: lightslategray;
+        }
+    </style>
+</head>
+<body>
+    <form class="container">
+        <label for="fname">First Name</label>
+        <input id="fname" type="text" placeholder="Enter your first name">
+
+        <label for="lname">Last Name</label>
+        <input id="lname" type="text" placeholder="Enter your last name">
+
+        <label for="email">Email</label>
+        <input id="email" type="email" placeholder="Enter your email">
+
+        <label for="phone">Phone</label>
+        <input id="phone" type="tel" placeholder="Enter your phone">
+
+        <label for="address">Address</label>
+        <input id="address" type="text" placeholder="Enter your address">
+
+        <button type="button">Submit</button>
+    </form>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>JavaScript var and let</title>
+</head>
+<body>
+    <p>Open the browser console to see the results.</p>
+
+    <script>
+        console.log("var before declaration:", a);
+        var a = 10;
+        var a; // A var declaration can be repeated in the same scope.
+        a = 20;
+        console.log("var after reassignment:", a);
+
+        try {
+            console.log(b); // Accessing b before initialization throws a ReferenceError.
+        } catch (error) {
+            console.log(error.name + ": " + error.message);
+        }
+
+        let b = 10;
+        // let b = 20; // Redeclaring b in the same scope would cause a SyntaxError.
+        b = 20;
+        console.log("let after reassignment:", b);
+    </script>
+</body>
+</html>

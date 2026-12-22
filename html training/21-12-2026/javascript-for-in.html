@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>JavaScript For-In Loop</title>
+</head>
+<body>
+    <pre id="results"></pre>
+
+    <script>
+        const locations = [
+            "Gurugram", "Mumbai", "Hyderabad", "Bangalore", "Kolkata", "Pune", "Chennai"
+        ];
+        const lines = [typeof locations];
+
+        // The keys of this array are its indexes.
+        for (const index in locations) {
+            lines.push(locations[index]);
+        }
+
+        const address = {
+            line1: "Fairmont",
+            line2: "Hiranandani Business Park",
+            area: "Powai"
+        };
+
+        for (const key in address) {
+            lines.push(address[key]);
+        }
+
+        lines.push(typeof address);
+        document.getElementById("results").textContent = lines.join("\n");
+    </script>
+</body>
+</html>

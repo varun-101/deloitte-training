@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Flexbox Column Wrapping</title>
+    <style>
+        .container {
+            display: flex;
+            background-color: royalblue;
+            flex-direction: column;
+            flex-wrap: wrap;
+            height: 300px;
+        }
+
+        .container > div {
+            background-color: beige;
+            margin: 10px;
+            padding: 20px;
+            font-size: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div>Item 1</div>
+        <div>Item 2</div>
+        <div>Item 3</div>
+        <div>Item 4</div>
+        <div>Item 5</div>
+        <div>Item 6</div>
+        <div>Item 7</div>
+        <div>Item 8</div>
+        <div>Item 9</div>
+        <div>Item 10</div>
+        <div>Item 11</div>
+        <div>Item 12</div>
+    </div>
+</body>
+</html>

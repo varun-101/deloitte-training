@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>JavaScript For Loop Sum</title>
+</head>
+<body>
+    <p id="result"></p>
+
+    <script>
+        let sum = 0;
+
+        for (let number = 199; number > 0; number--) {
+            sum += number;
+        }
+
+        document.getElementById("result").textContent = "Total of numbers from 1 to 199: " + sum;
+    </script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>JavaScript Electricity Bill Example</title>
+</head>
+<body>
+    <button id="calculate-button" type="button">Calculate bill</button>
+    <p id="result" role="status"></p>
+
+    <script>
+        const result = document.getElementById("result");
+
+        document.getElementById("calculate-button").addEventListener("click", () => {
+            result.textContent = "";
+            const input = prompt("Enter units to calculate the electricity bill");
+            if (input === null) {
+                return;
+            }
+
+            const units = Number(input);
+            if (input.trim() === "" || !Number.isSafeInteger(units) || units < 0) {
+                result.textContent = "Enter a nonnegative whole number of units.";
+                return;
+            }
+
+            let rate;
+            if (units <= 100) {
+                rate = 2;
+            } else if (units <= 200) {
+                rate = 3;
+            } else if (units <= 300) {
+                rate = 5;
+            } else {
+                rate = 10;
+            }
+
+            const bill = units * rate;
+            result.textContent = "Calculated bill: " + bill;
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>CSS Combinators</title>
+    <style>
+        /* Try +, a space, >, or ~ between div and p. */
+        div ~ p {
+            background-color: gold;
+            border: 1px solid gray;
+        }
+    </style>
+</head>
+<body>
+    <h1>The Combinator example</h1>
+    <p>I am a paragraph</p>
+
+    <div>
+        <h2>Donald Duck</h2>
+        <p>Donald duck lives in Duckberg</p>
+    </div>
+
+    <div>
+        <section>
+            <p>I am a paragraph within a section</p>
+        </section>
+        <p>Donald and Mickey are best friend.</p>
+    </div>
+
+    <p>Donald Duck's best friend is Mickey</p>
+    <span></span>
+    <p>Donald Duck's 2nd best friend is Pluto</p>
+</body>
+</html>
