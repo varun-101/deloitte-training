@@ -1,0 +1,80 @@
+<html>
+    <head>
+        <script src="employee.js"></script>
+        <style>
+            body {
+                justify-content: center;
+                align-items: center;
+                margin-left: 30%;
+                margin-top: 5%;
+                background-color: #eef4ff;
+                color: #0047cc;
+            }
+
+            h3 {
+                color: #1e40af;
+            }
+
+            table {
+                border-collapse: collapse;
+                background-color: white;
+            }
+
+            td {
+                border: 1px solid #c5d2e8;
+                padding: 8px;
+            }
+
+
+            input[type="submit"] {
+                background-color: #1e40af;
+                color: white;
+                border: none;
+                border-radius: 4px;
+                padding: 8px 16px;
+                cursor: pointer;
+            }
+        </style>
+    </head>
+    <body>
+        <h3>Employee Details</h3>
+        <form name="employeeForm" id="employeeForm" onsubmit="return submitForm()">
+            <table border="1" >
+                <tr>
+                    <td>First Name:</td>
+                    <td><input type="text" name="firstName" id="empFirstName"></td>
+                </tr>
+                <tr>
+                    <td>Last Name:</td>
+                    <td><input type="text" name="lastName" id="empLastName"></td>
+                </tr>
+                <tr>
+                    <td>Email:</td>
+                    <td><input type="text" name="email" id="empEmail"></td>
+                </tr>
+                <tr>
+                    <td>Phone:</td>
+                    <td><input type="text" name="phone" id="empPhone"></td>
+                </tr>
+                <tr>
+                    <td>Salary:</td>
+                    <td><input type="text" name="salary" id="empSalary"></td>
+                </tr>
+                <tr>
+                    <td>Employee ID:</td>
+                    <td><input type="text" name="empID" id="empID"></td>
+                </tr>
+                <tr>
+                    <td>Designation:</td>
+                    <td><input type="text" name="designation" id="empDesignation"></td>
+                </tr>
+                <tr>
+                    <td colspan="2"><center><input type="submit" value="Submit"></center></td>
+                </tr>
+            </table>
+        </form>
+
+        <p id="result"></p>
+        <button onclick="updateEmployeeDesignation()">Update Designation</button>
+    </body>
+</html>
