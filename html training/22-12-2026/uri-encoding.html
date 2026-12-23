@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>JavaScript URI Encoding and Decoding</title>
+</head>
+<body>
+    <script>
+        var uri = "test .example .com/a?name=xy z&score=89";
+        document.write(uri + "<br>");
+
+        var encoded = encodeURI(uri);
+        var escaped = escape(uri);
+        document.write(encoded + "<br>");
+        document.write(escaped + "<br>");
+
+        var decoded = decodeURI(encoded);
+        var unescaped = unescape(escaped);
+        document.write(decoded + "<br>");
+        document.write(unescaped + "<br>");
+    </script>
+</body>
+</html>

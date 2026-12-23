@@ -1,0 +1,18 @@
+<html>
+    <head></head>
+    <body>
+        <script>
+            var sentence = prompt("Enter a sentence:");
+            document.write("The sentence you entered is: " + sentence + "<br>");
+            var searchWord = prompt("Enter a word to search for:");
+            document.write("The word you want to search for is: " + searchWord + "<br>");
+            var index = sentence.indexOf(searchWord);
+            if (index !== -1) {
+                document.write("The word '" + searchWord + "' is found at index: " + index + "<br>");
+            } else {
+                document.write("The word '" + searchWord + "' is not found in the sentence.<br>");
+            }
+            
+        </script>
+    </body>
+</html>

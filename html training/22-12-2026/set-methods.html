@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>JavaScript Set Methods</title>
+</head>
+<body>
+    <script>
+        let colors = new Set(["Red", "Green", "Blue"]);
+
+        colors.add("Pink");
+        colors.add("White");
+        colors.add("Orange");
+        colors.add("Yellow");
+        colors.add("Orange");
+
+        for (const color of colors.entries()) { // Each entry is a [value, value] pair.
+            document.write(color + "<br>");
+        }
+
+        for (const color of colors.keys()) { // In a Set, keys are the same as values.
+            document.write(color + "<br>");
+        }
+
+        for (const color of colors.values()) {
+            document.write(color + "<br>");
+        }
+
+        colors.delete("Pink");
+        document.write("Values after deletion <br>");
+        for (const color of colors.values()) {
+            document.write(color + "<br>");
+        }
+
+        document.write("Set contains Blue color : " + colors.has("Blue") + "<br>");
+        document.write("Set contains Cyan color : " + colors.has("Cyan") + "<br>");
+        document.write(colors.size);
+    </script>
+</body>
+</html>

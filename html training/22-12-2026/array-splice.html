@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>JavaScript Array Push and Splice</title>
+</head>
+<body>
+    <script>
+        var list = ["Apple", "Mango", "Orange"];
+
+        list.push("Strawberry");
+        list.push("Pineapple");
+        document.write(list + "<br>");
+        document.write(list.length + "<br>");
+
+        list.splice(2, 1);
+        document.write(list + "<br>");
+
+        list.splice(1, 2, "Kiwi");
+        document.write(list + "<br>");
+    </script>
+</body>
+</html>

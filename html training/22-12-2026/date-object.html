@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>JavaScript Date Object</title>
+</head>
+<body>
+    <script>
+        var d = new Date();
+        var days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+        var months = [
+            "January", "February", "March", "April", "May", "June",
+            "July", "August", "September", "October", "November", "December"
+        ];
+
+        document.write("Current date and time:" + d + "<br>");
+        document.write("Current Day:" + d.getDay() + "<br>");
+        document.write("Current Day Name:" + days[d.getDay()] + "<br>");
+        document.write("Current Month:" + Number(d.getMonth() + 1) + "<br>");
+        document.write("Current Month Name:" + months[d.getMonth()] + "<br>");
+        document.write("Current Date:" + d.getDate() + "<br>");
+        document.write("Current Year:" + d.getFullYear() + "<br>");
+        document.write("Current Hours:" + d.getHours() + "<br>");
+        document.write("Current Minutes:" + d.getMinutes() + "<br>");
+        document.write("Current Seconds:" + d.getSeconds() + "<br>");
+    </script>
+</body>
+</html>

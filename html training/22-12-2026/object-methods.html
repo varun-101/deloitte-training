@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>JavaScript Object Methods</title>
+</head>
+<body>
+    <script>
+        const person = {
+            name: "Jay",
+            greet: function () {
+                return "Hello Everyone";
+            },
+            callAdd: function (a, b) {
+                return a + b;
+            }
+        };
+
+        document.write(person.name + "<br>");
+        document.write(person.greet() + "<br>");
+        document.write(person.callAdd(2, 3));
+    </script>
+</body>
+</html>

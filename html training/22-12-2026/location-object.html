@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>JavaScript Location Object</title>
+</head>
+<body>
+    <button type="button" onclick="showLocation()">Show URL Details</button>
+    <pre id="location-details"></pre>
+
+    <script>
+        function showLocation() {
+            var location = window.location;
+            document.getElementById("location-details").textContent = [
+                location.href,
+                location.hostname,
+                location.pathname,
+                location.protocol
+            ].join("\n");
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>JavaScript JSON Parse and Stringify</title>
+</head>
+<body>
+    <script>
+        var jsonString = '{"name":"Ritwik","age":24,"address":"Mumbai"}';
+
+        document.write(jsonString + "<br>");
+        document.write(typeof jsonString + "<br>");
+        document.write(jsonString.name + "<br>");
+
+        var jsObject = JSON.parse(jsonString); // Convert the JSON string to a JavaScript object.
+        document.write(jsObject.name + "<br>");
+        document.write(jsObject.age + "<br>");
+        document.write(jsObject.address + "<br>");
+        document.write(typeof jsObject + "<br>");
+
+        var jsonString2 = JSON.stringify(jsObject); // Convert the JavaScript object to a JSON string.
+        document.write(typeof jsonString2);
+    </script>
+</body>
+</html>

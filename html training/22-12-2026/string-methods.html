@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>JavaScript String Methods</title>
+</head>
+<body>
+    <script>
+        var name = "Akshay";
+        var address = new String("New Delhi");
+
+        document.write(typeof name + "<br>");
+        document.write(typeof address + "<br>");
+
+        var val = "Learn JavaScript in Deloitte Academy       ";
+
+        document.write(val.length + "<br>");
+        document.write(val.toUpperCase() + "<br>");
+        document.write(val.toLowerCase() + "<br>");
+        document.write(val.charAt(4) + "<br>");
+
+        var pos = val.indexOf("Deloitte");
+        document.write(pos + "<br>");
+
+        var s = val.search("JavaScript");
+        document.write(s + "<br>");
+
+        document.write(val.substring(6, 16) + "<br>"); // Start index, end index
+        document.write(val.substr(6, 23) + "<br>"); // Start index, length
+
+        var rep = val.replace("in", "with");
+        document.write("Replaced value:" + rep + "<br>");
+
+        var trimmedVal = val.trimRight();
+        document.write(trimmedVal.length + "<br>");
+
+
+        var str = "  Hello, welcome to the world of JavaScript. Hello world!";
+        document.write(str.indexOf("Hello",2) + "<br>"); // First occurrence
+    </script>
+</body>
+</html>

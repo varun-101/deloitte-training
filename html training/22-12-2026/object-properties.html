@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>JavaScript Object Properties</title>
+</head>
+<body>
+    <script>
+        const studentDetails = new Object({ Address: "New Delhi", Phone: "9898988898" });
+
+        const emp = {};
+        emp.firstName = "Akshay";
+        emp.lastName = "Sharma";
+
+        const student = {
+            name: "Kushal",
+            age: 22,
+            city: "New York",
+            calcRes: function (n1, n2, n3, n4, n5) {
+                return n1 + n2 + n3 + n4 + n5;
+            }
+        };
+
+        document.write(studentDetails.Address + "<br>");
+        document.write(studentDetails.Phone + "<br>");
+        document.write(emp.firstName + "<br>");
+        document.write(emp.lastName + "<br>");
+        document.write(student.name + "<br>");
+        document.write(student.age + "<br>");
+        document.write(student.city + "<br>");
+        document.write(student.calcRes(67, 78, 59, 90, 78));
+    </script>
+</body>
+</html>

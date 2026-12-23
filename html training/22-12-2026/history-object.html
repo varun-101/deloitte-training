@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>JavaScript History Object</title>
+</head>
+<body>
+    <button type="button" onclick="goBack()">Back</button>
+    <button type="button" onclick="goForward()">Forward</button>
+    <button type="button" onclick="seeHistory()">History Length</button>
+    <a href="dom-manipulation.html">DOM page</a>
+    <p id="history-length" role="status"></p>
+
+    <script>
+        function goBack() {
+            window.history.back();
+        }
+
+        function goForward() {
+            window.history.forward();
+        }
+
+        function seeHistory() {
+            document.getElementById("history-length").textContent = window.history.length;
+        }
+    </script>
+</body>
+</html>

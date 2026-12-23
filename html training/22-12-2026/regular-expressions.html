@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>JavaScript Regular Expressions</title>
+</head>
+<body>
+    <script>
+        let regex = /hello/i;
+        let regx = new RegExp("hello", "i");
+
+        const reg = /ab+c/;
+        const rex = new RegExp("ab+c");
+        var regex1 = new RegExp("\\d");
+        let regex2 = /\d/;
+
+        let regex3 = new RegExp("^A");
+        let regex4 = new RegExp("h$");
+        let name = "Akarsh";
+        let username = "us";
+
+        console.log(regex.test("Hello world"));
+        console.log(regx.test("Hello world"));
+        console.log(rex.test("abc"));
+        console.log(regex2.test(username));
+
+        document.write(reg.test("abc") + "<br>");
+        document.write("Username contains digits?" + regex1.test(username) + "<br>");
+        document.write(regex3.test(name) + "<br>");
+        document.write(regex4.test(name) + "<br>");
+    </script>
+</body>
+</html>
