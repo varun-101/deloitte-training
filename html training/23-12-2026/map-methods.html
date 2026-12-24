@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>JavaScript Map Methods</title>
+</head>
+<body>
+    <script>
+        const students = new Map([[1, "Shylesh"], [2, "Aliva"], [3, "Raman"]]);
+
+        document.write(students.get(2) + "<br>"); // Get the value for key 2.
+
+        students.set(4, "Jay");
+        students.set(5, "Teja");
+
+        for (const entry of students.entries()) {
+            document.write(entry + "<br>");
+        }
+
+        document.write("<hr>");
+
+        for (const name of students.values()) {
+            document.write(name + "<br>");
+        }
+
+        students.set(5, "Dinesh"); // Replace the value for key 5.
+        document.write("<hr>");
+
+        for (const name of students.values()) {
+            document.write(name + "<br>");
+        }
+
+        document.write(students.size);
+        document.write("<hr>");
+
+        if (students.has(10)) {
+            document.write("Key is present in the map <br>");
+        } else {
+            document.write("Key is not present in the map <br>");
+        }
+
+        students.delete(5);
+        document.write("<hr>");
+
+        for (const key of students.keys()) {
+            document.write(key + "<br>");
+        }
+    </script>
+</body>
+</html>

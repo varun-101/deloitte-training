@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>JavaScript Exception Handling</title>
+</head>
+<body>
+    <script>
+        try {
+            // Uncomment one example at a time to see how it behaves.
+            /*
+            const result = 10 / 0;
+            console.log(result);
+            if (!Number.isFinite(result)) {
+                throw new Error("Division by Zero is not allowed");
+            }
+            */
+
+            // const number = 5;
+            // number.toUpperCase(); // TypeError
+
+            // const name = "kartik";
+            // document.write(name.toUpperCase() + "<br>");
+
+            // const array = new Array(-1); // RangeError
+
+            // console.log(y); // ReferenceError
+            // let y;
+
+            // let a = 10;
+            // console.log(eval("a+")); // SyntaxError
+
+            // const url = "Hello%20Everyone";
+            // console.log(decodeURI(url));
+
+            function greet() {
+                // greet(); // Unbounded recursion causes a RangeError.
+                document.write("Hello <br>");
+            }
+
+            greet();
+        } catch (error) {
+            document.write("An Error occurred: " + error.message + "<br>");
+            document.write(error.name + "<br>");
+        } finally {
+            document.write("Finally block is called regardless of exception");
+        }
+    </script>
+</body>
+</html>

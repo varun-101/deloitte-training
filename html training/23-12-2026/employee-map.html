@@ -1,0 +1,54 @@
+<html>
+    <head>
+
+    </head>
+    <body>
+        <button onclick="searchEmployee()">Search for Employee</button>
+        <button onclick="deleteEmployee()">Delete Employee</button> 
+        <p id="size"></p>
+        <script>
+            var emp = new Map();
+            emp.set(1, {
+                name: "Varun Chandwani",
+                age: 22,
+                address: "Pune"
+            });
+            emp.set(2, {
+                name: "Milo",
+                age: 6,
+                address: "Pune"
+            });
+            emp.set(3, {
+                name: "Bhavik",
+                age: 22,
+                address: "Nagpuri"
+            });
+
+            function searchEmployee() {
+                var empId = prompt("EnterID");
+                var employee = emp.get(parseInt(empId));
+
+                if (employee) {
+                    alert("Name: " + employee.name + "\nAge: " + employee.age + "\nAddress: " + employee.address);
+                } else {
+                    alert("Employee not found.");
+                }
+            }
+
+            function deleteEmployee() {
+                var empId = prompt("EnterID");
+                var employee = emp.get(parseInt(empId));
+
+                if (employee) {
+                    emp.delete(parseInt(empId));
+                    alert("Employee deleted.");
+                    document.getElementById("size").textContent = emp.size;
+                } else {
+                    alert("Employee not found.");
+                }
+            }
+
+            document.getElementById("size").textContent = emp.size;
+        </script>
+    </body>
+</html>

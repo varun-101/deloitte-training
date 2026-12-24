@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>JavaScript Age Validation</title>
+</head>
+<body>
+    <p id="p"></p>
+
+    <script>
+        function validateAge(input) {
+            const message = document.getElementById("p");
+
+            try {
+                if (String(input).trim() === "") {
+                    throw new Error("Empty");
+                }
+
+                const age = Number(input);
+                if (Number.isNaN(age)) {
+                    throw new Error("not a number");
+                }
+
+                if (age < 0) {
+                    throw new Error("Age cannot be negative");
+                }
+
+                if (age < 18) {
+                    throw new Error("below 18");
+                }
+
+                // This exercise uses the catch block to display every result.
+                if (age <= 30) {
+                    throw new Error("valid. User is between 18-30");
+                }
+
+                throw new Error("Above 30");
+            } catch (error) {
+                message.textContent = "Input is " + error;
+            }
+        }
+
+        validateAge("-17");
+    </script>
+</body>
+</html>

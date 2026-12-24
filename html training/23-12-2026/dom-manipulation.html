@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>JavaScript DOM Manipulation</title>
+</head>
+<body>
+    <div id="main">
+        <h1>DOM Manipulation</h1>
+    </div>
+    <button type="button" onclick="addElement()">Add Element</button>
+    <button type="button" onclick="doCount()">Count Divs</button>
+    <button type="button" onclick="applyGreenStyle()">Apply Green Style</button>
+    <button type="button" onclick="applyRedStyle()">Apply Red Style</button>
+
+    <script>
+        function addElement() {
+            const newDiv = document.createElement("div");
+            const testContent = document.createTextNode("Testing DOM Manipulation");
+            newDiv.appendChild(testContent);
+
+            const main = document.getElementById("main");
+            document.body.insertBefore(newDiv, main);
+        }
+
+        function doCount() {
+            const divs = document.getElementsByTagName("div");
+            alert("Total Divs on the page: " + divs.length);
+        }
+
+        function applyGreenStyle() {
+            const main = document.getElementById("main");
+            main.style.color = "beige";
+            main.style.backgroundColor = "green";
+            main.style.textAlign = "center";
+        }
+
+        function applyRedStyle() {
+            const main = document.getElementById("main");
+            main.style.color = "red";
+            main.style.backgroundColor = "gray";
+            main.style.textAlign = "center";
+        }
+    </script>
+</body>
+</html>

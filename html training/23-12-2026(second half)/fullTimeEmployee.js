@@ -11,13 +11,9 @@ class FullTimeEmployee extends Employee {
         super.displayEmployeeDetails();
         console.log(`Scheduled Time: ${this.scheduledTime}`);
 
-        if (typeof document === "undefined") {
-            return;
-        }
-
         document.getElementById("result").innerHTML += `
             <p>Scheduled Time: ${this.scheduledTime}</p>
-        `;
+        `;  
     }
 }
 

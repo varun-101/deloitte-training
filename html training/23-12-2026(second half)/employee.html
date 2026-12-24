@@ -1,80 +1,68 @@
-<html>
-    <head>
-        <script src="employee.js"></script>
-        <style>
-            body {
-                justify-content: center;
-                align-items: center;
-                margin-left: 30%;
-                margin-top: 5%;
-                background-color: #eef4ff;
-                color: #0047cc;
-            }
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Employee Details</title>
+</head>
+<body>
+    <h1>Employee Details</h1>
+    <form id="employeeForm">
+        <p><label>Employee First Name: <input type="text" name="firstname" id="firstname"></label></p>
+        <p><label>Employee Last Name: <input type="text" name="lastname" id="lastname"></label></p>
+        <p><label>Employee Email: <input type="email" name="email" id="email"></label></p>
+        <p><label>Employee Phone: <input type="text" name="phone" id="phone"></label></p>
+        <p><label>Employee Salary: <input type="number" name="salary" id="salary" step="any"></label></p>
+        <p><label>Employee ID: <input type="text" name="employeeId" id="employeeId"></label></p>
+        <p><label>Employee Designation: <input type="text" name="designation" id="designation"></label></p>
+        <p><button type="submit">Show Employee Details</button></p>
+        <p><button type="button" id="calculateSalary">Calculate Salary</button></p>
 
-            h3 {
-                color: #1e40af;
-            }
+        <p><label>New Designation: <input type="text" name="newDesignation" id="newDesignation"></label></p>
+        <p><button type="button" id="updateDesignation">Update Designation</button></p>
+    </form>
 
-            table {
-                border-collapse: collapse;
-                background-color: white;
-            }
+    <pre id="result" aria-live="polite"></pre>
 
-            td {
-                border: 1px solid #c5d2e8;
-                padding: 8px;
-            }
+    <script type="module">
+        import { Employee } from "./employee.js";
 
+        const result = document.getElementById("result");
+        const designation = document.getElementById("designation");
 
-            input[type="submit"] {
-                background-color: #1e40af;
-                color: white;
-                border: none;
-                border-radius: 4px;
-                padding: 8px 16px;
-                cursor: pointer;
-            }
-        </style>
-    </head>
-    <body>
-        <h3>Employee Details</h3>
-        <form name="employeeForm" id="employeeForm" onsubmit="return submitForm()">
-            <table border="1" >
-                <tr>
-                    <td>First Name:</td>
-                    <td><input type="text" name="firstName" id="empFirstName"></td>
-                </tr>
-                <tr>
-                    <td>Last Name:</td>
-                    <td><input type="text" name="lastName" id="empLastName"></td>
-                </tr>
-                <tr>
-                    <td>Email:</td>
-                    <td><input type="text" name="email" id="empEmail"></td>
-                </tr>
-                <tr>
-                    <td>Phone:</td>
-                    <td><input type="text" name="phone" id="empPhone"></td>
-                </tr>
-                <tr>
-                    <td>Salary:</td>
-                    <td><input type="text" name="salary" id="empSalary"></td>
-                </tr>
-                <tr>
-                    <td>Employee ID:</td>
-                    <td><input type="text" name="empID" id="empID"></td>
-                </tr>
-                <tr>
-                    <td>Designation:</td>
-                    <td><input type="text" name="designation" id="empDesignation"></td>
-                </tr>
-                <tr>
-                    <td colspan="2"><center><input type="submit" value="Submit"></center></td>
-                </tr>
-            </table>
-        </form>
+        function readData() {
+            const firstname = document.getElementById("firstname").value;
+            const lastname = document.getElementById("lastname").value;
+            const email = document.getElementById("email").value;
+            const phone = document.getElementById("phone").value;
+            const salary = Number(document.getElementById("salary").value);
+            const employeeId = document.getElementById("employeeId").value;
 
-        <p id="result"></p>
-        <button onclick="updateEmployeeDesignation()">Update Designation</button>
-    </body>
+            return new Employee(firstname, lastname, email, phone, salary, employeeId, designation.value);
+        }
+
+        function showEmployeeDetails(event) {
+            event.preventDefault();
+            const employee = readData();
+            result.textContent = employee.displayEmployeeDetails();
+        }
+
+        function calculateSalary() {
+            const employee = readData();
+            result.textContent = "Annual Salary: " + employee.calculateAnnualSalary();
+        }
+
+        function updateDesignation() {
+            const employee = readData();
+            const newDesignation = document.getElementById("newDesignation").value;
+            employee.updateDesignation(newDesignation);
+            designation.value = employee.designation;
+            result.textContent = "Updated Designation: " + employee.designation;
+        }
+
+        document.getElementById("employeeForm").addEventListener("submit", showEmployeeDetails);
+        document.getElementById("calculateSalary").addEventListener("click", calculateSalary);
+        document.getElementById("updateDesignation").addEventListener("click", updateDesignation);
+    </script>
+</body>
 </html>

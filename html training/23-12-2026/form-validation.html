@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>JavaScript Form Validation</title>
+    <style>
+        table {
+            margin: auto;
+            border: 2px solid;
+            border-spacing: 5px;
+        }
+
+        td {
+            padding: 5px;
+        }
+
+        .submit-cell {
+            text-align: center;
+        }
+    </style>
+    <script>
+        function validate(form) {
+            const fields = form.elements;
+
+            if (fields.Name.value.trim() === "") {
+                alert("Please provide your Name");
+                return false;
+            }
+
+            const email = fields.Email.value.trim();
+
+            if (email === "") {
+                alert("Please provide your Email");
+                return false;
+            }
+
+            if (!validateEmail(email)) {
+                return false;
+            }
+
+            if (!/^\d{5}$/.test(fields.ZipCode.value)) {
+                alert("Please provide Zip code in the format #####");
+                return false;
+            }
+
+            return true;
+        }
+
+        function validateEmail(email) {
+            const mailFormat = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+            if (!mailFormat.test(email)) {
+                alert("Email format is not valid");
+                return false;
+            }
+
+            return true;
+        }
+    </script>
+</head>
+<body>
+    <form action="https://www.deloitte.com/" method="post" name="form1" onsubmit="return validate(this)">
+        <table>
+            <tr>
+                <td><label for="name">Name</label></td>
+                <td><input type="text" id="name" name="Name"></td>
+            </tr>
+            <tr>
+                <td><label for="email">Email</label></td>
+                <td><input type="text" id="email" name="Email" onblur="if (this.value.trim()) validateEmail(this.value.trim())"></td>
+            </tr>
+            <tr>
+                <td><label for="zip-code">Zip Code</label></td>
+                <td><input type="text" id="zip-code" name="ZipCode" inputmode="numeric"></td>
+            </tr>
+            <tr>
+                <td><label for="country">Country</label></td>
+                <td>
+                    <select id="country" name="Country">
+                        <option value="1">India</option>
+                        <option value="2">USA</option>
+                        <option value="3">UK</option>
+                        <option value="4">Japan</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2" class="submit-cell"><button type="submit">Submit</button></td>
+            </tr>
+        </table>
+    </form>
+</body>
+</html>
